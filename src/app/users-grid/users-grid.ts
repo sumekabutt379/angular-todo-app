@@ -1,6 +1,7 @@
-import { Component } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { AgGridAngular } from 'ag-grid-angular';
 import { AllCommunityModule, ColDef, ModuleRegistry } from 'ag-grid-community';
+import { UsersApi, ApiUser } from '../users-api';
 
 ModuleRegistry.registerModules([AllCommunityModule]);
 
@@ -11,22 +12,26 @@ ModuleRegistry.registerModules([AllCommunityModule]);
   styleUrl: './users-grid.css',
 })
 export class UsersGrid {
-    defaultColDef: ColDef = {
+  private usersApi = inject(UsersApi);
+
+  defaultColDef: ColDef = {
     filter: true,
     flex: 1,
     sortable: true,
     floatingFilter: true,
   };
+
   columnDefs: ColDef[] = [
     { field: 'id' },
     { field: 'name' },
-    { field: 'city' },
+    { field: 'email' },
   ];
 
-  rowData = [
-    { id: 1, name: 'Ali', city: 'Islamabad' },
-    { id: 2, name: 'Sara', city: 'Lahore' },
-    { id: 3, name: 'Ahmed', city: 'Karachi' },
-  ];
+  rowData = signal<ApiUser[]>([]);
 
+  constructor() {
+    this.usersApi.getUsers().subscribe((users) => {
+      this.rowData.set(users);
+    });
+  }
 }
