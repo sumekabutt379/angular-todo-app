@@ -28,10 +28,19 @@ export class UsersGrid {
   ];
 
   rowData = signal<ApiUser[]>([]);
+  isLoading = signal(true);
+  errorMessage = signal('');
 
   constructor() {
-    this.usersApi.getUsers().subscribe((users) => {
-      this.rowData.set(users);
+    this.usersApi.getUsers().subscribe({
+      next: (users) => {
+        this.rowData.set(users);
+        this.isLoading.set(false);
+      },
+      error: () => {
+        this.errorMessage.set('Users load nahi ho sake. Dobara koshish karo.');
+        this.isLoading.set(false);
+      },
     });
   }
 }

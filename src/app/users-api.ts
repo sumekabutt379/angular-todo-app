@@ -15,6 +15,6 @@ export class UsersApi {
   private http = inject(HttpClient);
 
   getUsers(): Observable<ApiUser[]> {
-    return this.http.get<ApiUser[]>('https://jsonplaceholder.typicode.com/users');
+   return this.http.get<ApiUser[]>('https://jsonplaceholder.typicode.com/users');
   }
 }
