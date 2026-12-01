@@ -1,0 +1,14 @@
+<h2>Login</h2>
+<form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+  <input formControlName="email" type="email" placeholder="Email">
+  @if (loginForm.controls.email.invalid && loginForm.controls.email.touched) {
+    <p>Sahi email likho</p>
+  }
+
+  <input formControlName="password" type="password" placeholder="Password">
+  @if (loginForm.controls.password.invalid && loginForm.controls.password.touched) {
+    <p>Password kam az kam 8 characters ka ho</p>
+  }
+
+  <button type="submit" [disabled]="loginForm.invalid">Login</button>
+</form>
